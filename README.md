@@ -23,6 +23,16 @@ This bundles everything in `src/` into a new `Hoshikaze.html`. After you change 
 
 The save is kept in the browser (localStorage), so it belongs to that browser and that file location.
 
+## Put it on the web
+
+The game deploys to Cloudflare Workers as a static site. The settings are in `wrangler.jsonc`.
+
+```
+npm run deploy
+```
+
+The first time, Wrangler opens a browser window to sign in to Cloudflare. It prints the live address when it finishes.
+
 ## Controls
 
 | Key | Action |
