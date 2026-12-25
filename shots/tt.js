@@ -1,0 +1,2 @@
+await p.evaluate(async()=>{g.ui.show('title',false);Object.assign(g.S,{st:6,bells:[1,1,1],mills:[1,1,1],fox:[1,1,1,1,1],pos:[-121,474,8],hour:9});g.begin(false);await adv(1.5);g.hero.place(-121,476.3,Math.PI);await adv(.6)});await snap('n1');console.log(await p.evaluate(async()=>{const l=g.act?.l;press('e');rel('e');await adv(2);return l+info()}));await snap('n2');
+console.log(await p.evaluate(async()=>{const h=g.hero;g.touchUI&&g.touchUI();h.hurt?.(500,h.p);const a=h.hp+h.st;await adv(5);return a+info()}));await snap('n3');await p.evaluate('adv(1)');await snap('n4');

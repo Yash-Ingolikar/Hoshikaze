@@ -1,0 +1,6 @@
+await p.evaluate(async()=>{g.ui.show('title',false);Object.assign(g.S,{st:3,isle:-1,pos:[-60,-284,40],hour:10});g.begin(false);await adv(2.5);window.jj=async()=>{for(let i=0;i<3;i++){press(' ');rel(' ');await adv(.34)}}});
+console.log(await p.evaluate(async()=>{const h=g.hero,L=[];await jj();for(let i=0;i<9;i++){const u=i?g.ups.find(u=>u.isle==i-1):g.q.up0;let n=0;while(h.p.y<u.y+u.h-4&&n<12){await adv(.2);n+=.2}const q=g.props.isles[i];press('w');n=0;while(Math.hypot(q.x-h.p.x,q.z-h.p.z)>4&&n<14){h.cyaw=Math.atan2(q.x-h.p.x,q.z-h.p.z);await adv(.1);n+=.1}rel('w');h.v.x=h.v.z=0;L.push(i+':'+n.toFixed(1)+','+(h.p.y|0)+'/'+(q.y|0)+(h.gl?'g':'-')+g.S.isle);if(i==4){h.cyaw=2.2;g.step(.016);g.draw()}}return L.join(' ')}));
+await snap('e2');
+console.log(await p.evaluate(async()=>{const h=g.hero;press('w');let n=0;while(Math.hypot(-20-h.p.x,-424-h.p.z)>2&&n<14){h.cyaw=Math.atan2(-20-h.p.x,-424-h.p.z);await adv(.1);n+=.1}rel('w');press(' ');rel(' ');await adv(2.5);return n+info()+g.act?.l}));await snap('e3');
+await p.evaluate(async()=>{press('e');rel('e');await adv(1.45)});await snap('e4');await p.evaluate(async()=>{await adv(4.2)});await snap('e5');await p.evaluate(async()=>{await adv(3.2)});await snap('e6');
+console.log(await p.evaluate(async()=>{await adv(4);return info()}));

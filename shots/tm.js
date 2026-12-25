@@ -1,0 +1,2 @@
+await p.evaluate(async()=>{g.ui.show('title',false);Object.assign(g.S,{st:3,bells:[1,0,0],mills:[1,1,1],pos:[-430,60,20],hour:15});g.begin(false);await adv(2)});await snap('q1');await p.evaluate(async()=>{g.hero.cyaw=0;await adv(1)});await snap('q2');
+await p.evaluate(async()=>{g.hero.place(-70,470,Math.PI);await adv(1)});await snap('q3');await p.evaluate(async()=>{Object.assign(g.S,{st:6,bells:[1,1,1]});g.q.apply();press('g');rel('g');await adv(4.4)});await snap('q4');

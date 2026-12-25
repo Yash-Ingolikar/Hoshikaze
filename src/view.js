@@ -1,0 +1,13 @@
+import*as T from'three';import{G,noiseTex,dataTex}from'./gl.js';import{genMap,H,NRM,COL,REG,N,RN,BELLS,heightAt}from'./map.js';import{Post}from'./post.js';import{Sky}from'./sky.js';import{Land,Air}from'./land.js';import{Phys}from'./kit.js';import{Props}from'./props.js';import{Trees}from'./trees.js';
+const t0=performance.now();const r=new T.WebGLRenderer({canvas:document.getElementById('c'),antialias:false,powerPreference:'high-performance'});r.outputColorSpace=T.LinearSRGBColorSpace;r.shadowMap.enabled=true;r.shadowMap.type=T.PCFShadowMap;r.info.autoReset=false;
+genMap();G.uNoise.value=noiseTex();G.uHm.value=dataTex(H,N,T.RedFormat,T.FloatType);G.uNm.value=dataTex(NRM,N,T.RGBAFormat,T.UnsignedByteType,1);G.uCm.value=dataTex(COL,N,T.RGBAFormat,T.UnsignedByteType,1);G.uRegion.value=dataTex(REG,RN,T.RGBAFormat,T.UnsignedByteType);r.getContext().getExtension('OES_texture_float_linear');
+BELLS.forEach((b,i)=>G.uBell.value[i].set(b.x,b.z,900,0));
+const scene=new T.Scene,cam=new T.PerspectiveCamera(55,1,.2,5200),post=new Post(r);const sky=new Sky(r,scene),land=new Land(scene),phys=new Phys,trees=new Trees(scene,(x,z,r,y)=>phys.cyl(x,z,r,y)),props=new Props(scene,phys,trees),air=new Air(scene);
+const size=()=>{const w=innerWidth,h=innerHeight;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();post.size(w,h)};size();
+const fr=new T.Frustum,pm=new T.Matrix4,ndc=new T.Vector2,f=new T.Vector3;
+window.g={cam,sky,G,T,post,r,heightAt,frame(t=1){G.uTime.value+=t;cam.updateMatrixWorld();cam.getWorldDirection(f);G.uCamF.value.copy(f);sky.update(0,cam.position.clone().addScaledVector(f,45),cam);fr.setFromProjectionMatrix(pm.multiplyMatrices(cam.projectionMatrix,cam.matrixWorldInverse));land.update(cam,fr);props.update(t,G.uTime.value,()=>0);trees.update(cam,fr,1);const p=G.uSunPos.value.clone().multiplyScalar(1000).add(cam.position).project(cam);ndc.set(p.x*.5+.5,p.y*.5+.5);const vis=f.dot(G.uSunPos.value)>.1?1-G.uNight.value:0;r.info.reset();post.render(scene,cam,ndc,vis)},
+view(x,z,up,yaw,pitch,h){cam.position.set(x,Math.max(heightAt(x,z),0)+up,z);cam.rotation.set(pitch,yaw,0,'YXZ');if(h!=null)sky.hour=h;g.frame()}};
+window.ready=performance.now()-t0;
+import{test}from'./main_view.js';import{SUZU}from'./char.js';
+g.ch=test(scene);const Y=heightAt(-70,470);g.ch.forEach((h,i)=>{h.g.position.set(-72+i*1.0,heightAt(-72+i,470),470);h.idle(1);h.snap();for(let k=0;k<60;k++)h.update(.016)});
+g.close=(i,yaw,dist,y,h,o)=>{const c=g.ch[i];if(o){c.set(o);c.snap()}for(let k=0;k<30;k++)c.update(.016);const p=c.g.position;cam.position.set(p.x+Math.sin(yaw)*dist,p.y+y+.1,p.z+Math.cos(yaw)*dist);cam.lookAt(p.x,p.y+y,p.z);sky.hour=h;g.frame(.01)};

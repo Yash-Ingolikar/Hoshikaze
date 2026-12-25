@@ -1,0 +1,4 @@
+await p.evaluate(async()=>{g.ui.show('title',false);Object.assign(g.S,{st:4,bells:[1,1,1],mills:[1,1,1],fox:[1,1,1,1,1],pos:[0,70,8],hour:17});g.begin(false);await adv(1);g.hero.place(0,20,Math.PI);await adv(1);await talk();g.hero.hp=100;await adv(4);g.boss.hp=1});
+console.log(await p.evaluate(async()=>{const B=g.boss;let i=0;for(;i<200&&B.st!='down'&&B.hp>0;i++){g.hero.hp=100;g.hero.inv=1;await adv(.25)}B.hit?.(50,g.hero.p,{});await adv(.6);return i+B.st+g.state+info()}));await snap('o1');
+await p.evaluate('adv(1.6)');await snap('o2');await p.evaluate(async()=>{for(let i=0;i<8;i++){await adv(.4);if(g.ui.res){g.ui.adv();g.ui.adv()}}});await snap('o3');
+await p.evaluate(async()=>{for(let i=0;i<30&&g.S.st<6;i++){await adv(.5);if(g.ui.res){g.ui.adv();g.ui.adv()}}});await snap('o4');await p.evaluate('adv(6)');await snap('o5');await p.evaluate('adv(9)');await snap('o6');console.log(await p.evaluate('info()'));

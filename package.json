@@ -1,0 +1,1 @@
+{"name":"hoshikaze","private":true,"version":"1.0.0","type":"module","scripts":{"build":"node build.mjs"},"dependencies":{"@fontsource/shippori-mincho":"^5.3.1","@fontsource/zen-maru-gothic":"^5.3.2","esbuild":"^0.28.2","three":"^0.188.0"},"devDependencies":{"playwright":"^1.56.0","subset-font":"^2.10.0"}}

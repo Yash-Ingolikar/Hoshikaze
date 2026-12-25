@@ -1,0 +1,6 @@
+await p.evaluate(async()=>{g.ui.show('title',false);Object.assign(g.S,{st:4,bells:[1,1,1],mills:[1,1,1],fox:[1,1,1,1,1],pos:[0,60,12],hour:17});g.begin(false);g.S.st=4;await adv(.1);g.hero.place(0,18,Math.PI);await adv(12.5);g.boss.hp=330;for(let i=0;i<20&&g.boss.st!='rain';i++)await adv(.4);await adv(2)});console.log(await p.evaluate('info()'));await snap('f1');
+await p.evaluate(async()=>{for(let i=0;i<60&&g.boss.st!='dive';i++){g.hero.hp=100;await adv(.3)}await adv(.35)});await snap('f2');
+await p.evaluate(async()=>{for(let i=0;i<90&&g.boss.st!='down';i++){g.hero.hp=100;await adv(.3)}const T=g.boss.tg,h=g.hero;h.hp=100;h.place(T.x+g.boss.D.dir.x*3+2,T.z+g.boss.D.dir.z*3,0);h.cyaw=Math.atan2(T.x-h.p.x,T.z-h.p.z);await adv(.6);press('j');rel('j');await adv(.2)});await snap('f3');
+console.log(await p.evaluate(async()=>{g.boss.hit(9999,{});await adv(5.5);return info()}));await snap('f4');
+await p.evaluate(async()=>{for(let i=0;i<6;i++){g.ui.adv();g.ui.adv();await adv(.5)}await adv(4.6)});await snap('f5');
+await p.evaluate(async()=>{await adv(5.5)});console.log(await p.evaluate('info()'));await p.evaluate(async()=>{await adv(6)});await snap('f6');console.log(await p.evaluate('info()+g.hero.ride'));
