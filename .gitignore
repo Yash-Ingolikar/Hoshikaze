@@ -1,0 +1,5 @@
+node_modules/
+shots/_*.js
+shots/*.jpg
+shots/*.png
+.DS_Store

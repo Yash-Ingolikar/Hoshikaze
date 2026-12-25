@@ -1,0 +1,3 @@
+await p.evaluate(()=>{g.ch.forEach(c=>{});g.at=(x,y,z,yaw,d,h)=>{const Y=g.heightAt(x,z)+y;g.cam.position.set(x+Math.sin(yaw)*d,Y+.1*d,z+Math.cos(yaw)*d);g.cam.lookAt(x,Y,z);g.sky.hour=h;g.frame(.01)};g.cam.fov=40;g.cam.updateProjectionMatrix()});
+await p.evaluate(()=>g.close(0,.45,2.5,.85,10,{Rf:1.3,Rb:.3,Ro:.1,cy:.4,lf:.4,rf:-.4,rk:.5}));await shot('c1');await p.evaluate(()=>g.close(0,.2,.9,1.4,10));await shot('c2');
+await p.evaluate(()=>g.close(1,.2,2.4,.85,10));await shot('c3');await p.evaluate(()=>g.at(-73.5,.25,470,.5,1.7,10));await shot('c4');await p.evaluate(()=>g.at(-81,1.5,470,.1,11,10));await shot('c5');await p.evaluate(()=>{g.cam.fov=60;g.cam.updateProjectionMatrix();g.at(-70,16,430,.3,44,15)});await shot('c6');
