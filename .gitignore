@@ -3,3 +3,5 @@ shots/_*.js
 shots/*.jpg
 shots/*.png
 .DS_Store
+dist/
+.wrangler/
